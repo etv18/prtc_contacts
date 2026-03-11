@@ -37,9 +37,10 @@ public class Tag {
     public Tag() {
     }
 
-    public Tag(UUID id, String name, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public Tag(UUID id, String name, List<Contact> contacts, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.name = name;
+        this.contacts = contacts;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -76,5 +77,12 @@ public class Tag {
         this.updatedAt = updatedAt;
     }
 
+    public List<Contact> getContacts() {
+        return this.contacts;
+    }
+
+    public void setContacts(List<Contact> contacts) {
+        this.contacts = contacts;
+    }
 
 }
