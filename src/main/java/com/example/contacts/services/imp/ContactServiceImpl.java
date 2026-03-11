@@ -1,6 +1,8 @@
 package com.example.contacts.services.imp;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -49,4 +51,34 @@ public class ContactServiceImpl implements ContactService{
         return repository.save(newContact);
     }
 
+    @Override
+    public Contact updateContact(UUID contactId, Contact contact) {
+        if(contact.getId() == null)
+            throw new IllegalArgumentException("Invalid contact, missing id.");
+
+        if(!Objects.equals(contactId, contact.getId()))
+            throw new IllegalArgumentException("Forbidden action. Id can not be changed.");
+
+        Contact existingContact = repository.findById(contactId).orElseThrow(
+            () -> new IllegalArgumentException("Contact record not found")
+        );
+
+        existingContact.setName(contact.getName());
+        existingContact.setTelephone(contact.getTelephone());
+        existingContact.setEmail(contact.getEmail());
+        existingContact.setTag(contact.getTag());
+        existingContact.setUpdatedAt(LocalDateTime.now());
+
+        return repository.save(existingContact);
+    }
+
+    @Override
+    public void deleteContact(UUID contactId) {
+        repository.deleteById(contactId);
+    }
+
+    @Override
+    public List<Contact> listContacts() {
+        return repository.findAll();
+    }
 }
