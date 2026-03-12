@@ -1,6 +1,7 @@
 package com.example.contacts.controllers;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,6 +27,11 @@ public class TagController {
     public TagController(TagService service, TagMapper mapper) {
         this.service = service;
         this.mapper = mapper;
+    }
+
+    @GetMapping(path = "/{tag_id}")
+    public Optional<TagDto> getTag(@PathVariable("tag_id") UUID tagId){
+        return service.getTag(tagId).map(mapper::tDto);
     }
     
     @GetMapping(path = "/all")
