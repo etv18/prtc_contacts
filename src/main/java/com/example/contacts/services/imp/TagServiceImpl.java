@@ -28,8 +28,7 @@ public class TagServiceImpl implements TagService{
 
     @Override
     public Optional<Tag> getTag(UUID tagId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getTag'");
+        return tagRepository.findById(tagId);
     }
 
     @Override
