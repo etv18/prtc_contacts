@@ -2,6 +2,7 @@ package com.example.contacts.services.imp;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -54,14 +55,24 @@ public class TagServiceImpl implements TagService{
 
     @Override
     public Tag updateTag(UUID tagId, Tag tag) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateTag'");
+        if(tag.getId() == null)
+            throw new IllegalArgumentException("Invalid contact, missing id");
+
+        if(!Objects.equals(tagId, tag.getId()))
+            throw new IllegalArgumentException("Forbidden action. Id can not be changed");
+
+        Tag existingTag = tagRepository.findById(tagId).orElseThrow(
+            () -> new IllegalArgumentException("Tag record not found")
+        );
+
+        existingTag.setName(tag.getName());
+
+        return tagRepository.save(existingTag);
     }
 
     @Override
     public void deleteTag(UUID tagId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteTag'");
+        tagRepository.deleteById(tagId);
     }
 
 }
